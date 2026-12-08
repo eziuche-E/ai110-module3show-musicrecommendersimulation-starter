@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipwave</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="pages"><a href="index.html" class="current">Studio</a><a href="game.html">Ring Escape</a></nav>
+    <h1>Clipwave</h1>
+    <p>Pick a song, pick a 1-minute part, then a visual and a sound effect. Hit Record to download the video.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="card">
+        <h2>1. Song</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="file">My audio file</button>
+          <button class="tab" data-tab="spotify">Spotify</button>
+          <button class="tab" data-tab="youtube">YouTube</button>
+        </div>
+        <div id="tab-file" class="tabpane">
+          <label class="drop">Choose an MP3, WAV or M4A
+            <input type="file" id="fileInput" accept="audio/*">
+          </label>
+          <p class="hint">Your file stays on your computer. Nothing is uploaded.</p>
+        </div>
+        <div id="tab-spotify" class="tabpane hidden">
+          <div id="spLogin">
+            <label>Spotify Client ID
+              <input id="spClient" placeholder="From developer.spotify.com/dashboard" autocomplete="off">
+            </label>
+            <div class="row"><button id="spConnect">Connect Spotify</button></div>
+            <p class="hint">Needs Spotify Premium. In your Spotify app's settings, add this Redirect URI: <code id="spRedirect"></code></p>
+          </div>
+          <div id="spSearchBox" class="hidden">
+            <div class="row">
+              <input id="spQuery" placeholder="Search for a song">
+              <button id="spSearch">Search</button>
+            </div>
+            <ul id="spResults" class="results"></ul>
+          </div>
+          <p class="hint warn">Spotify songs play as they are. Sound effects and Record only work with your own audio files, because Spotify audio is copy-protected.</p>
+          <p id="spStatus" class="hint"></p>
+        </div>
+        <div id="tab-youtube" class="tabpane hidden">
+          <div class="row">
+            <input id="ytQuery" placeholder="Search YouTube for a song">
+            <button id="ytSearch">Search</button>
+          </div>
+          <label>YouTube API key (needed for search)
+            <input id="ytKey" placeholder="From console.cloud.google.com" autocomplete="off">
+          </label>
+          <ul id="ytResults" class="results"></ul>
+          <label>Or paste a YouTube or YouTube Music link (no key needed)</label>
+          <div class="row">
+            <input id="ytLink" placeholder="https://music.youtube.com/watch?v=…">
+            <button id="ytLoad">Load</button>
+          </div>
+          <p class="hint warn">YouTube songs play as they are. Sound effects and Record only work with your own audio files, because YouTube doesn't let other apps record its audio.</p>
+          <p id="ytStatus" class="hint"></p>
+        </div>
+        <p id="songInfo" class="songinfo">No song loaded yet</p>
+        <div id="ytBox" class="hidden"><div id="ytPlayer"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Pick your 1-minute part</h2>
+        <canvas id="wave"></canvas>
+        <p class="hint" id="clipInfo">Drag on the waveform to move the 1-minute window.</p>
+        <div class="row">
+          <button id="playClip" disabled>▶ Play 1-min clip</button>
+          <button id="playFull" disabled>▶ Play whole song</button>
+          <button id="stopBtn" class="ghost" disabled>■ Stop</button>
+        </div>
+        <div class="row">
+          <button id="markDrop" class="ghost" disabled>✦ Mark drop here</button>
+          <button id="clearDrops" class="ghost">Clear drops</button>
+          <span id="timeLabel" class="time">0:00</span>
+        </div>
+        <p class="hint">While it plays, tap "Mark drop" at a big moment. The visual will flash there every time, and in your recording.</p>
+      </div>
+
+      <div class="card">
+        <h2>3. Visual + sound</h2>
+        <div id="visualGrid" class="grid"></div>
+        <label>Sound effect
+          <select id="soundSelect"></select>
+        </label>
+        <p id="soundNote" class="hint" data-hint="Picking a visual sets its matching effect. Change it here any time and it applies right away."></p>
+      </div>
+
+      <div class="card">
+        <h2>4. Video look</h2>
+        <label>Shape
+          <select id="aspect">
+            <option value="9:16">Vertical 9:16 (TikTok, Reels, Shorts)</option>
+            <option value="1:1">Square 1:1</option>
+            <option value="16:9">Wide 16:9 (YouTube)</option>
+          </select>
+        </label>
+        <label>Title <input id="titleText" placeholder="Song title"></label>
+        <label>Artist <input id="artistText" placeholder="Artist"></label>
+        <label class="check"><input type="checkbox" id="showText" checked> Show title on the video</label>
+        <div class="row">
+          <label class="btnlike">Background photo<input type="file" id="bgInput" accept="image/*"></label>
+          <button id="bgClear" class="ghost hidden">Remove photo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5. Record</h2>
+        <label class="check"><input type="radio" name="recWhat" value="clip" checked> The 1-minute clip</label>
+        <label class="check"><input type="radio" name="recWhat" value="full"> The whole song</label>
+        <button id="recordBtn" class="record" disabled>● Record &amp; download</button>
+        <p id="recStatus" class="hint">It records in real time, so keep this tab open and visible until it finishes.</p>
+        <a id="dlLink" class="hidden"></a>
+      </div>
+    </section>
+
+    <section class="stagewrap">
+      <canvas id="stage" width="720" height="1280"></canvas>
+    </section>
+  </main>
+
+  <script src="visuals.js"></script>
+  <script src="spotify.js"></script>
+  <script src="youtube.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
