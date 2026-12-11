@@ -40,8 +40,10 @@
     deviceId: null,
     ready: null,
 
+    // Always the site's front page, so the address you register with Spotify
+    // stays the same whichever Clipwave page you connect from.
     redirectUri() {
-      return location.origin + location.pathname;
+      return `${location.origin}/`;
     },
 
     setClientId(id) {
@@ -52,6 +54,7 @@
     async login() {
       const verifier = randomString(64);
       sessionStorage.setItem('cw_sp_verifier', verifier);
+      sessionStorage.setItem('cw_sp_return', location.pathname);
       const params = new URLSearchParams({
         client_id: this.clientId,
         response_type: 'code',
@@ -78,6 +81,12 @@
           redirect_uri: this.redirectUri(),
           code_verifier: sessionStorage.getItem('cw_sp_verifier') || '',
         }));
+        // Go back to the page you connected from (for example Ring Escape).
+        const back = sessionStorage.getItem('cw_sp_return');
+        sessionStorage.removeItem('cw_sp_return');
+        if (back && back !== location.pathname && !(back === '/index.html' && location.pathname === '/')) {
+          location.replace(back);
+        }
         return true;
       }
       const saved = JSON.parse(sessionStorage.getItem('cw_sp_token') || 'null');
