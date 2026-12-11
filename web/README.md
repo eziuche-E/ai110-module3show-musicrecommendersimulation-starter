@@ -52,7 +52,7 @@ To connect it:
 
 1. You need **Spotify Premium**.
 2. Go to https://developer.spotify.com/dashboard and create an app. Choose **Web API** and **Web Playback SDK**.
-3. Add the Redirect URI `http://127.0.0.1:5173/`. Spotify does not accept `localhost`, so use `127.0.0.1`.
+3. Add the Redirect URI `http://127.0.0.1:5173/` exactly as written, including the `/` at the end. Spotify does not accept `localhost`, so use `127.0.0.1`. Clipwave signs in with PKCE, so it never needs the Client Secret; don't put the secret anywhere.
 4. Under **User Management**, add the email address of your Spotify account.
 5. Copy the app's **Client ID** into Clipwave's Spotify tab and click **Connect Spotify**.
 
